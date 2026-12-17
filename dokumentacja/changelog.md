@@ -58,3 +58,33 @@ Uwaga: sekcje „Propozycje” i „Lista zbędnych rzeczy” w [RZ] nie były a
 | Każda noc, 03:00 UTC | Oracle: pobieranie aktualizacji 02:00–02:30, instalacja 03:00 UTC, z restartem | [RZ] |
 
 Po zmianach ze statusem „do decyzji” zobacz [open-todo.md](open-todo.md).
+
+## 2026-12-16 (wieczór, aktualizacja z wątków)
+
+### Oracle (wątek „Oracle: hardening serwera”)
+- Drugi pakiet hardeningu (zatwierdzony przez użytkownika: punkty 4 i 5): nocne aktualizacje przestawione z 03:00 UTC na 03:00 Europe/Warsaw; swap 4 GB (niski swappiness); SSH: 3 próby, LoginGraceTime 30 s, bez X11, `AllowUsers ubuntu` (logowanie hasłem nadal działa); sysctl; usunięcie pozostałości pulpitu (GNOME, xrdp, CUPS, LibreOffice, snapy przeglądarek) i starych obrazów Dockera; limity logów Dockera.
+- Restart Dockera zaplanowany jednorazowo na 02:30 Europe/Warsaw (ok. 1 min przerwy).
+- Kopie oryginałów: `/root/backup-20261216-claude/pre-hardening2/`.
+- Dysk zajęty w 21%.
+- Nie zrobione: backup boot volume w OCI (czeka na użytkownika), zamknięcie portu 10011 (TS3 ServerQuery) w Security List, usunięcie starych kluczy SSH (użytkownik zdecydował: nie usuwać, służą do logowania z innych zaufanych stacji).
+- Access Lists w NPM: użytkownik zdecydował je zignorować na razie.
+
+### Proxmox (wątek „Proxmox domowy: hardening i LXC”)
+- Usunięto stare ręczne snapshoty z 11–12.12 (10 szt.) oraz stare backupy z lutego i października (8 szt., ok. 33 GB). Zostały dzisiejsze snapshoty `auto_` i dzisiejszy backup LXC. Na dysku lokalnym 60 GB wolne.
+- Nocny harmonogram na hoście: 02:45 snapshoty (`pve-autosnap`), 03:00 poprawki bezpieczeństwa i Watchtower, 03:30 aktualizacja pakietów Proxmoxa i kernela z restartem hosta (zadanie na hoście, log `/var/log/pve-night-upgrade.log`). Pierwszy przebieg 17.12. Próbny przebieg: 12 pakietów.
+- Korekta: snapshot `pre-caps-20261216` NIE nadaje się do cofnięcia zmian LXC 101/103 (skrypt nadpisał jego wpis w konfiguracji, resztki usunięto). Cofnięcie możliwe przez kopię konfiguracji w `/root/backup-20261216-claude/lxc-caps/`.
+- Do sprawdzenia rano 17.12: wynik nocnych snapshotów i aktualizacji (wątek zapowiedział sprawdzenie po powrocie użytkownika).
+
+### Grafana / UniFi (wątek „Grafana: monitoring i dodanie UniFi”)
+- Dodano monitoring sieci domowej: unpoller w LXC 105 (docker01), odczyt z UDM Pro (10.10.0.1) kontem tylko do odczytu. Prometheus na Oracle pobiera dane co 30 s przez wg0.
+- Stan w chwili wpisu: target UP, 34 klienty, 2 switche, 2 AP.
+- Dashboardy w folderze „Sieć domowa UniFi” w Grafanie (6 szt.). Alert `UnifiPollerDown`.
+- Część paneli może być pusta (liczniki LAN UDM i DPI, firmware nie udostępnia metryk).
+
+### Portal dokumentacji (wątek „Postawić portal dokumentacji docs.bubalobobus.com”)
+- Portal działa na Oracle (kontenery docs-web i docs-builder), dostęp z uwierzytelnieniem.
+- Synchronizacja dokumentacji: od wieczora z repo `Bulu98/infra-docs` (katalog `dokumentacja/`, pobieranie co 5 min przez docs-sync). Pierwsze uruchomienie błędem „Permission denied (publickey)” do momentu dodania klucza; obecnie działa (wg koordynatora).
+- Dokumentacja wysłana do repo: commit 780cd33.
+
+### Harmonogram aktualizacji dokumentacji
+- Wieczorna aktualizacja o 20:07 (Europe/Warsaw). Pierwszy przebieg 16.12 zakończył się bez zmian w repo. Od 17.12 zapisuje log w `log-aktualizacji.md`.

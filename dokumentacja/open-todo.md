@@ -47,7 +47,7 @@ Legenda kolumny „Kto”: **Użytkownik** oznacza decyzję, której nie może p
 
 | # | Punkt | Stan | Kto | Źródło |
 |---|---|---|---|---|
-| P-1 | 13 ręcznych snapshotów z 11–12.12 na LXC 101, 103, 105, 109 i HA. Usunąć po nocnym backupie (raport) czy zostawić? Pamięć mówi: nie usuwać bez decyzji | Do decyzji | Użytkownik | [R2], [WA] |
+| P-1 | 13 ręcznych snapshotów z 11–12.12 | Zamknięte 2026-12-16: usunięte (10 szt.) za zgodą użytkownika. Stare backupy z lutego i października (8 szt.) też usunięte | — | [WA] |
 | P-2 | Nocny vzdump 01:30 na NFS z TrueNAS (101, 103, 105, 109, 102). Retencja 7 dziennych i 4 tygodniowe, ok. 220 GB | Niezatwierdzony. Pamięć: nie wdrażać | Użytkownik | [R2], [WA] |
 | P-3 | VM 100 (TrueNAS): dysk 4 TB `scsi2` bez `backup=0`. Wykluczyć z zadania albo dodać `backup=0`. Konfigurację TrueNAS wyeksportować z jego panelu | Otwarte (przed P-2) | Użytkownik | [R2] |
 | P-4 | Logowanie dwuskładnikowe (TOTP) dla root@pam w GUI | Niezatwierdzone | Użytkownik | [R2], [WA] |
